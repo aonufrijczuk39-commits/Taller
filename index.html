@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEJANDRO ONUFRIJCZUK | Taller Especializado de Motos - Bajas y Altas Cilindradas</title>
+    <meta name="description" content="Taller mecánico de motos de bajas y altas cilindradas en Posadas, Misiones. Diagnóstico computarizado, inyección electrónica, preparación y service integral.">
+    
+    <!-- Meta Etiquetas Open Graph (Vista previa con tu foto real al compartir por WhatsApp y Redes) -->
+    <meta property="og:title" content="ALEJANDRO ONUFRIJCZUK | Taller Especializado de Motos" />
+    <meta property="og:description" content="Mecánica integral de bajas y altas cilindradas, diagnóstico computarizado, inyección electrónica y preparación. Reservá tu turno por WhatsApp." />
+    <meta property="og:image" content="https://i.ibb.co/pr5VcrJ4/1797171202434.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron & Rajdhani para estética racing/técnica, Inter para lectura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para íconos técnicos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#0a0b0e',
+                            900: '#121418',
+                            800: '#1C2026',
+                            700: '#252a33',
+                        },
+                        racing: {
+                            red: '#FF3B1D',
+                            orange: '#ff6b00',
+                            dark: '#cc2200',
+                        },
+                        diag: {
+                            cyan: '#00d2ff',
+                            blue: '#0077ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           ESTILOS PERSONALIZADOS DE MECÁNICA, CARBONO, METAL Y ANIMACIONES RACING
+           ========================================================================== */
+        :root {
+            --racing-red: #FF3B1D;
+            --racing-orange: #ff6b00;
+            --diag-cyan: #00d2ff;
+            --metal-light: #e5e7eb;
+        }
+
+        body {
+            background-color: #121418;
+            color: #e5e7eb;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Textura de Fibra de Carbono */
+        .bg-carbon-pattern {
+            background-color: #121418;
+            background-image: 
+                linear-gradient(27deg, #161920 5px, transparent 5px),
+                linear-gradient(207deg, #161920 5px, transparent 5px),
+                linear-gradient(27deg, #1c2026 5px, transparent 5px),
+                linear-gradient(207deg, #1c2026 5px, transparent 5px),
+                linear-gradient(90deg, #101216 10px, transparent 10px),
+                linear-gradient(#101216 25%, #0d0e12 25%, #0d0e12 50%, transparent 50%, transparent 75%, #15181e 75%, #15181e);
+            background-size: 20px 20px;
+        }
+
+        /* Textura de Metal Cepillado Oscuro */
+        .bg-brushed-metal {
+            background: linear-gradient(145deg, #1C2026 0%, #121418 55%, #1a1e24 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px -10px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Tarjetas de Servicios con borde iluminado y barrido metálico */
+        .service-card {
+            position: relative;
+            background: linear-gradient(160deg, #1C2026 0%, #121418 100%);
+            border: 1px solid rgba(209, 213, 219, 0.12);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--racing-red), var(--racing-orange), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 59, 29, 0.55);
+            box-shadow: 0 15px 35px -10px rgba(255, 59, 29, 0.25);
+        }
+
+        /* Variante Diagnóstico Electrónico (LED Cian) */
+        .service-card.diag-card:hover {
+            border-color: rgba(0, 210, 255, 0.6);
+            box-shadow: 0 15px 35px -10px rgba(0, 210, 255, 0.24);
+        }
+
+        .service-card.diag-card::before {
+            background: linear-gradient(90deg, transparent, #00d2ff, #0077ff, transparent);
+        }
+
+        /* Efecto Chispa de Bujía / Ignición en Botones Principales */
+        .btn-ignition {
+            position: relative;
+            background: linear-gradient(135deg, #FF3B1D 0%, #d92600 100%);
+            box-shadow: 0 0 20px rgba(255, 59, 29, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+
+        .btn-ignition::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            transform: rotate(25deg);
+            transition: left 0.45s ease;
+        }
+
+        .btn-ignition:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 59, 29, 0.78), 0 0 10px #ffaa00;
+        }
+
+        .btn-ignition:hover::after {
+            left: 130%;
+        }
+
+        .btn-ignition:active {
+            transform: scale(0.97);
+        }
+
+        /* Animación de vibración de motor cuando sube a zona roja */
+        @keyframes engineShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-1.5px, 1px) rotate(-0.3deg); }
+            40% { transform: translate(1.5px, -1px) rotate(0.3deg); }
+            60% { transform: translate(-1px, -1.5px) rotate(-0.2deg); }
+            80% { transform: translate(1px, 1.5px) rotate(0.2deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .revving-hard {
+            animation: engineShake 0.09s infinite;
+        }
+
+        /* Destello de Corte de Encendido (Rev Limiter Flash) */
+        @keyframes limiterFlash {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 1; box-shadow: 0 0 25px #ff2a00, 0 0 45px #ff2a00; }
+        }
+
+        .limiter-active {
+            animation: limiterFlash 0.12s infinite;
+            background-color: #ff2a00 !important;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0b0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #252a33;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF3B1D;
+        }
+    </style>
+</head>
+<body class="bg-carbon-pattern antialiased selection:bg-racing-red selection:text-white">
+
+    <!-- ==========================================================================
+         ENGRANAJES DE FONDO SINCRONIZADOS CON EL SCROLL (PIÑÓN Y CORONA)
+         ========================================================================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.05]">
+        <!-- Corona Trasera Grande (Superior Derecha) -->
+        <svg id="gear-bg-1" class="w-[520px] h-[520px] -top-28 -right-28 absolute text-gray-300" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M100 15 L107 4 L115 16 L125 7 L130 20 L142 14 L144 28 L157 25 L155 39 L169 39 L164 52 L177 56 L169 68 L181 75 L170 85 L180 95 L167 102 L174 114 L160 118 L164 131 L149 131 L150 145 L135 141 L133 155 L119 148 L113 161 L101 151 L92 162 L83 149 L71 157 L66 143 L52 148 L51 133 L36 135 L39 120 L24 118 L30 105 L17 99 L26 88 L15 79 L27 71 L19 59 L33 54 L28 40 L43 39 L42 25 L56 28 L59 14 L72 20 L78 7 L89 16 L96 4 Z M100 42 A58 58 0 1 0 100 158 A58 58 0 1 0 100 42 Z M100 62 A38 38 0 1 1 100 138 A38 38 0 1 1 100 62 Z"/>
+            <circle cx="100" cy="48" r="5" fill="#121418"/>
+            <circle cx="152" cy="100" r="5" fill="#121418"/>
+            <circle cx="100" cy="152" r="5" fill="#121418"/>
+            <circle cx="48" cy="100" r="5" fill="#121418"/>
+            <circle cx="137" cy="63" r="5" fill="#121418"/>
+            <circle cx="137" cy="137" r="5" fill="#121418"/>
+            <circle cx="63" cy="137" r="5" fill="#121418"/>
+            <circle cx="63" cy="63" r="5" fill="#121418"/>
+        </svg>
+
+        <!-- Piñón de Ataque (Inferior Izquierda) -->
+        <svg id="gear-bg-2" class="w-[380px] h-[380px] -bottom-24 -left-24 absolute text-racing-red" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M100 20 L110 8 L122 22 L136 14 L142 30 L158 27 L159 44 L175 46 L170 62 L185 69 L175 83 L187 95 L173 105 L181 120 L165 125 L168 142 L151 142 L149 159 L132 154 L125 170 L111 160 L100 173 L89 160 L75 170 L68 154 L51 159 L49 142 L32 142 L35 125 L19 120 L27 105 L13 95 L25 83 L15 69 L30 62 L25 46 L41 44 L42 27 L58 30 L64 14 L78 22 L90 8 Z M100 58 A42 42 0 1 0 100 142 A42 42 0 1 0 100 58 Z"/>
+        </svg>
+    </div>
+
+    <!-- ==========================================================================
+         BARRA DE NAVEGACIÓN FIJA + TELEMETRÍA RPM + BOTÓN COMPARTIR
+         ========================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-carbon-950/90 backdrop-blur-md border-b border-white/10">
+        <!-- Barra de progreso estilo LED de RPM superior -->
+        <div class="w-full h-1 bg-carbon-800 relative overflow-hidden">
+            <div id="scroll-rpm-bar" class="h-full w-0 bg-gradient-to-r from-diag-cyan via-racing-orange to-racing-red transition-all duration-75"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marca del Taller -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-gradient-to-br from-racing-red to-racing-dark flex items-center justify-center shadow-lg shadow-racing-red/30 border border-white/20 group-hover:scale-105 transition-transform shrink-0">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect x="6" y="3" width="12" height="8" rx="1.5"/>
+                            <line x1="6" y1="6" x2="18" y2="6"/>
+                            <line x1="6" y1="8.5" x2="18" y2="8.5"/>
+                            <path d="M12 11v6"/>
+                            <circle cx="12" cy="19" r="2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-orbitron font-extrabold text-xs sm:text-base md:text-lg tracking-wider text-white leading-tight">
+                            ALEJANDRO <span class="text-racing-red">ONUFRIJCZUK</span>
+                        </span>
+                        <span class="block font-rajdhani font-semibold text-[11px] sm:text-xs tracking-[0.2em] text-gray-400 uppercase">
+                            Taller Especializado de Motos
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menú de Navegación Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 font-rajdhani font-semibold text-base tracking-wider uppercase">
+                    <a href="#inicio" class="text-gray-300 hover:text-racing-red transition-colors">Inicio</a>
+                    <a href="#sobre-mi" class="text-gray-300 hover:text-racing-orange transition-colors">Sobre Mí</a>
+                    <a href="#servicios" class="text-gray-300 hover:text-racing-red transition-colors">Servicios</a>
+                    <a href="#trabajos" class="text-gray-300 hover:text-diag-cyan transition-colors">Trabajos</a>
+                    <a href="#turnos" class="text-gray-300 hover:text-racing-red transition-colors">Turnos</a>
+                </nav>
+
+                <!-- Indicador RPM + Botón Compartir + Botón WhatsApp -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded bg-carbon-800 border border-white/10 font-orbitron text-xs">
+                        <span class="w-2 h-2 rounded-full bg-racing-red animate-pulse"></span>
+                        <span id="nav-rpm-readout" class="text-gray-300">1,250</span>
+                        <span class="text-gray-500 text-[10px]">RPM</span>
+                    </div>
+
+                    <button id="share-site-btn" type="button" title="Compartir página web"
+                        class="p-2.5 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-white/15 text-gray-200 hover:text-diag-cyan transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-rajdhani font-bold uppercase">
+                        <i class="fa-solid fa-share-nodes text-base"></i>
+                        <span class="hidden md:inline">Compartir</span>
+                    </button>
+
+                    <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Te%20consulto%20por%20un%20turno%20o%20presupuesto%20para%20mi%20moto." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-ignition px-3.5 sm:px-4 py-2.5 rounded-lg font-rajdhani font-bold text-sm sm:text-base tracking-wider uppercase text-white flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">WhatsApp</span>
+                    </a>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg bg-carbon-800 border border-white/10 text-gray-200 hover:text-racing-red">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-carbon-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-2 font-rajdhani font-bold uppercase tracking-wider">
+            <a href="#inicio" class="block py-2.5 px-3 rounded hover:bg-carbon-800 text-gray-200">Inicio</a>
+            <a href="#sobre-mi" class="block py-2.5 px-3 rounded hover:bg-carbon-800 text-racing-orange">Sobre Mí - El Mecánico</a>
+            <a href="#servicios" class="block py-2.5 px-3 rounded hover:bg-carbon-800 text-gray-200">Servicios Especializados</a>
+            <a href="#trabajos" class="block py-2.5 px-3 rounded hover:bg-carbon-800 text-diag-cyan">Trabajos en Taller</a>
+            <a href="#turnos" class="block py-2.5 px-3 rounded hover:bg-carbon-800 text-gray-200">Reserva de Turnos</a>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         SECCIÓN HERO DE ALTO IMPACTO + TACÓMETRO INTERACTIVO (0 A 14,000 RPM)
+         ========================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden border-b border-white/10">
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-racing-red/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-diag-blue/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Columna Izquierda: Titulares y Llamados a la Acción -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-carbon-800/90 border border-racing-red/40 text-xs sm:text-sm font-rajdhani font-bold tracking-widest uppercase text-racing-orange">
+                        <i class="fa-solid fa-gauge-high text-racing-red"></i>
+                        <span>Posadas, Misiones • Precisión & Alto Rendimiento</span>
+                    </div>
+
+                    <h1 class="font-orbitron font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08]">
+                        ALEJANDRO
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-racing-red via-racing-orange to-amber-400 mt-1">
+                            ONUFRIJCZUK
+                        </span>
+                    </h1>
+
+                    <p class="font-rajdhani font-bold text-xl sm:text-2xl text-gray-200 tracking-wide uppercase border-l-4 border-racing-red pl-4">
+                        Mecánica Especializada de Motos — Bajas y Altas Cilindradas
+                    </p>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Diagnóstico digital computarizado, inyección electrónica, preparación de motores, suspensión y service integral. Atención personalizada para motos urbanas, touring, naked y deportivas.
+                    </p>
+
+                    <!-- Botones Principales -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Quisiera%20consultar%20por%20un%20turno%20para%20mi%20moto." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-ignition px-7 py-4 rounded-xl font-orbitron font-bold text-sm sm:text-base tracking-wider uppercase text-white flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+
+                        <a href="#sobre-mi" 
+                           class="px-7 py-4 rounded-xl bg-brushed-metal hover:border-white/30 font-rajdhani font-bold text-base sm:text-lg tracking-wider uppercase text-gray-200 hover:text-white flex items-center justify-center gap-2 transition-all">
+                            <span>Conocer al Mecánico</span>
+                            <i class="fa-solid fa-chevron-down text-racing-red text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Rápidos del Taller -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                        <div>
+                            <div class="font-orbitron font-extrabold text-lg sm:text-2xl text-white">110cc - 1000cc+</div>
+                            <div class="font-rajdhani text-xs sm:text-sm text-gray-400 uppercase tracking-wider">Todas las cilindradas</div>
+                        </div>
+                        <div>
+                            <div class="font-orbitron font-extrabold text-lg sm:text-2xl text-diag-cyan">ESCÁNER OBD</div>
+                            <div class="font-rajdhani text-xs sm:text-sm text-gray-400 uppercase tracking-wider">Diagnóstico Digital</div>
+                        </div>
+                        <div>
+                            <div class="font-orbitron font-extrabold text-lg sm:text-2xl text-racing-orange">+15 AÑOS</div>
+                            <div class="font-rajdhani text-xs sm:text-sm text-gray-400 uppercase tracking-wider">Experiencia Comprobada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: TACÓMETRO RACING INTERACTIVO (0 - 14,000 RPM) -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div id="tachometer-housing" class="relative w-full max-w-[400px] p-6 rounded-3xl bg-brushed-metal border border-white/15 shadow-2xl">
+                        <!-- Tornillos decorativos estilo tablero racing -->
+                        <div class="absolute top-3 left-3 w-2.5 h-2.5 rounded-full bg-gray-600 shadow-inner"></div>
+                        <div class="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-gray-600 shadow-inner"></div>
+                        <div class="absolute bottom-3 left-3 w-2.5 h-2.5 rounded-full bg-gray-600 shadow-inner"></div>
+                        <div class="absolute bottom-3 right-3 w-2.5 h-2.5 rounded-full bg-gray-600 shadow-inner"></div>
+
+                        <!-- LED Shift Light -->
+                        <div class="flex items-center justify-between mb-2 px-2">
+                            <span class="font-orbitron text-[10px] tracking-widest text-gray-400 uppercase">TELEMETRY // ECU TEST</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-orbitron text-gray-400">SHIFT</span>
+                                <div id="shift-light" class="w-4 h-4 rounded-full bg-red-950 border border-red-500/40 transition-all"></div>
+                            </div>
+                        </div>
+
+                        <!-- SVG Tacómetro Analógico + Digital -->
+                        <div class="relative w-full aspect-square flex items-center justify-center">
+                            <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-[0_0_20px_rgba(0,0,0,0.9)]">
+                                <defs>
+                                    <radialGradient id="dialBg" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#1C2026"/>
+                                        <stop offset="80%" stop-color="#121418"/>
+                                        <stop offset="100%" stop-color="#08090c"/>
+                                    </radialGradient>
+                                    <linearGradient id="redZoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ff6b00"/>
+                                        <stop offset="100%" stop-color="#FF3B1D"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <circle cx="150" cy="150" r="142" fill="none" stroke="#374151" stroke-width="4"/>
+                                <circle cx="150" cy="150" r="137" fill="url(#dialBg)" stroke="#1f2937" stroke-width="2"/>
+
+                                <!-- Arco de Zona Normal -->
+                                <path d="M 55 215 A 115 115 0 1 1 232 70" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+                                <!-- Arco de Zona Roja -->
+                                <path d="M 232 70 A 115 115 0 0 1 245 215" fill="none" stroke="url(#redZoneGrad)" stroke-width="11" stroke-linecap="round"/>
+
+                                <!-- Marcas del Tacómetro -->
+                                <g id="tach-ticks"></g>
+
+                                <!-- Display Digital Central -->
+                                <rect x="92" y="182" width="116" height="44" rx="6" fill="#090b0f" stroke="#262c3a" stroke-width="1.5"/>
+                                <text x="150" y="196" text-anchor="middle" fill="#6b7280" font-family="Orbitron" font-size="8" letter-spacing="2">RPM x1000</text>
+                                <text id="digital-rpm-text" x="150" y="218" text-anchor="middle" fill="#00d2ff" font-family="Orbitron" font-weight="800" font-size="18">1,250</text>
+
+                                <!-- Aguja del Tacómetro -->
+                                <g id="tach-needle" transform="rotate(-130 150 150)">
+                                    <polygon points="150,42 146,165 154,165" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="150,38 147,162 153,162" fill="#FF3B1D"/>
+                                    <circle cx="150" cy="150" r="16" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/>
+                                    <circle cx="150" cy="150" r="7" fill="#FF3B1D"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Botón Interactivo "DAR GAS / TEST RPM" -->
+                        <div class="mt-3 text-center">
+                            <button id="throttle-btn" type="button"
+                                class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-carbon-800 via-carbon-700 to-carbon-800 hover:from-racing-dark hover:to-racing-red border border-racing-red/50 text-white font-orbitron font-bold text-xs sm:text-sm tracking-widest uppercase shadow-lg transition-all select-none flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-solid fa-fire-flame-curved text-racing-orange"></i>
+                                <span>MANTENER: DAR GAS / TEST RPM</span>
+                            </button>
+                            <p class="text-[11px] text-gray-400 mt-2 font-rajdhani tracking-wider uppercase">
+                                Mantené presionado para llevar el motor al corte (14.000 RPM)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN SOBRE MÍ - EL MECÁNICO (CON TU FOTO REAL EN EL TALLER)
+         ========================================================================== -->
+    <section id="sobre-mi" class="py-20 lg:py-24 relative z-10 border-b border-white/10 bg-carbon-950/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado con barra vertical roja -->
+            <div class="flex items-center gap-3 mb-8">
+                <span class="w-1.5 h-8 bg-racing-red rounded-full shadow-[0_0_12px_#FF3B1D]"></span>
+                <h2 class="font-orbitron font-extrabold text-2xl sm:text-3xl text-white uppercase tracking-wider">
+                    SOBRE MÍ - <span class="text-racing-red">EL MECÁNICO</span>
+                </h2>
+            </div>
+
+            <!-- Tarjeta Oscura con Borde Rojo Ignición y Foto Real -->
+            <div class="bg-brushed-metal rounded-3xl p-6 sm:p-10 border border-racing-red/40 shadow-[0_0_40px_rgba(255,59,29,0.12)] relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-racing-red/10 rounded-full blur-[90px] pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+                    
+                    <!-- Columna Foto Real de Alejandro Onufrijczuk -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="w-full max-w-[380px] aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden border-2 border-racing-red shadow-[0_0_28px_rgba(255,59,29,0.35)] bg-carbon-900 relative group">
+                            <img src="https://i.ibb.co/pr5VcrJ4/1797171202434.jpg"
+                                 onerror="this.src='https://placehold.co/600x600/121418/FF3B1D?text=Alejandro+Onufrijczuk'"
+                                 alt="Alejandro Onufrijczuk - Mecánico Especialista en su taller"
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Etiqueta inferior sobre la foto -->
+                            <div class="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-lg bg-carbon-950/85 backdrop-blur-sm border border-white/15 flex items-center justify-between">
+                                <span class="font-orbitron text-[11px] font-bold text-white tracking-wider">POSADAS • MISIONES</span>
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-rajdhani font-bold text-emerald-400 uppercase">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Taller Activo
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Información Profesional y Especialidades -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <h3 class="font-orbitron font-black text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight uppercase">
+                                ALEJANDRO ONUFRIJCZUK
+                            </h3>
+                            <p class="font-rajdhani font-bold text-lg sm:text-xl text-gray-300 mt-1">
+                                Mecánico Especialista <span class="text-racing-red mx-1">•</span> <span class="text-racing-orange">Fundador</span>
+                            </p>
+                        </div>
+
+                        <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                            Más de <strong class="text-white">15 años</strong> dedicados a la mecánica integral de motos de baja y alta cilindrada. Diagnóstico computarizado, inyección electrónica, motores de competición y mantenimiento preventivo. Tu pasión en manos expertas.
+                        </p>
+
+                        <!-- Etiquetas de Especialidad -->
+                        <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+                            <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-carbon-950/90 border border-white/15 font-rajdhani font-bold text-sm tracking-wider uppercase text-gray-200">
+                                <i class="fa-solid fa-wrench text-racing-red"></i>
+                                <span>Altas y Bajas Cilindradas</span>
+                            </div>
+
+                            <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-carbon-950/90 border border-diag-cyan/35 font-rajdhani font-bold text-sm tracking-wider uppercase text-gray-200">
+                                <i class="fa-solid fa-laptop-code text-diag-cyan"></i>
+                                <span>Diagnóstico Digital</span>
+                            </div>
+
+                            <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-carbon-950/90 border border-racing-orange/35 font-rajdhani font-bold text-sm tracking-wider uppercase text-gray-200">
+                                <i class="fa-solid fa-bolt text-racing-orange"></i>
+                                <span>Preparación y Service</span>
+                            </div>
+                        </div>
+
+                        <!-- Botones Directos -->
+                        <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <a href="#turnos"
+                               class="btn-ignition px-8 py-4 rounded-xl font-orbitron font-bold text-sm sm:text-base tracking-wider uppercase text-white flex items-center justify-center gap-2.5 shadow-lg">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>RESERVAR TURNO</span>
+                            </a>
+
+                            <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Vi%20tu%20perfil%20en%20la%20web%20y%20quiero%20consultarte%20por%20mi%20moto."
+                               target="_blank" rel="noopener noreferrer"
+                               class="px-6 py-4 rounded-xl bg-carbon-950 hover:bg-carbon-800 border border-white/15 font-rajdhani font-bold text-base tracking-wider uppercase text-gray-200 hover:text-emerald-400 flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                                <span>WhatsApp Directo</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN DE SERVICIOS ESPECIALIZADOS (4 PILARES CON CONSULTA WHATSAPP)
+         ========================================================================== -->
+    <section id="servicios" class="py-20 lg:py-28 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="font-orbitron text-xs font-bold tracking-[0.25em] text-racing-red uppercase block mb-2">
+                    Especialidades Técnicas
+                </span>
+                <h2 class="font-orbitron font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase">
+                    Nuestros <span class="text-racing-red">Servicios</span>
+                </h2>
+                <p class="text-gray-400 mt-4 text-base sm:text-lg">
+                    Soluciones mecánicas y electrónicas de precisión para cada tipo de motocicleta, desde el uso diario hasta la alta performance.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Servicio 1: Baja Cilindrada -->
+                <div class="service-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-racing-red/15 border border-racing-red/40 flex items-center justify-center text-racing-red text-2xl mb-5">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <span class="font-orbitron text-[11px] text-racing-orange font-bold tracking-widest uppercase">110cc — 250cc</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mt-1 mb-3">Baja Cilindrada</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            Service completo, regulación de válvulas, carburación, embrague, transmisión, frenos y reconstrucción integral de motores urbanos y de trabajo.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Quisiera%20consultar%20por%20un%20servicio%20de%20Baja%20Cilindrada%20para%20mi%20moto."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3 px-4 rounded-xl bg-carbon-950 hover:bg-racing-red border border-white/15 hover:border-racing-red font-rajdhani font-bold text-sm uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                        <span>Consultar Servicio</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 2: Alta Cilindrada -->
+                <div class="service-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-racing-orange/15 border border-racing-orange/40 flex items-center justify-center text-racing-orange text-2xl mb-5">
+                            <i class="fa-solid fa-gauge-max fa-gauge-high"></i>
+                        </div>
+                        <span class="font-orbitron text-[11px] text-racing-red font-bold tracking-widest uppercase">300cc — 1000cc+</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mt-1 mb-3">Alta Cilindrada</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            Mantenimiento programado de motos bicilíndricas, tricilíndricas y tetracilíndricas. Pastillas de válvulas, distribución, sincronización y fluidos de competición.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Quisiera%20consultar%20por%20mantenimiento%20de%20Alta%20Cilindrada%20para%20mi%20moto."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3 px-4 rounded-xl bg-carbon-950 hover:bg-racing-red border border-white/15 hover:border-racing-red font-rajdhani font-bold text-sm uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                        <span>Consultar Servicio</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 3: Diagnóstico Electrónico & Inyección -->
+                <div class="service-card diag-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-diag-cyan/15 border border-diag-cyan/40 flex items-center justify-center text-diag-cyan text-2xl mb-5">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <span class="font-orbitron text-[11px] text-diag-cyan font-bold tracking-widest uppercase">OBD • EFI • ABS</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mt-1 mb-3">Diagnóstico Electrónico & Inyección</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            Escaneo computarizado de ECU, borrado de fallas, limpieza de inyectores por ultrasonido, cuerpos de mariposa, sensores y reparación de sistemas eléctricos y LED.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Necesito%20un%20Diagn%C3%B3stico%20Electr%C3%B3nico%20/%20Inyecci%C3%B3n%20para%20mi%20moto."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3 px-4 rounded-xl bg-carbon-950 hover:bg-diag-blue border border-diag-cyan/30 font-rajdhani font-bold text-sm uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-whatsapp text-diag-cyan"></i>
+                        <span>Consultar Diagnóstico</span>
+                    </a>
+                </div>
+
+                <!-- Servicio 4: Preparación y Suspensión -->
+                <div class="service-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 text-2xl mb-5">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <span class="font-orbitron text-[11px] text-amber-400 font-bold tracking-widest uppercase">PERFORMANCE & SET-UP</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mt-1 mb-3">Preparación y Suspensión</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            Optimización de rendimiento de motor, flujometría, puesta a punto de relación y transmisión, service de barrales invertidos, monoshock y retenes.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Quisiera%20consultar%20por%20Preparaci%C3%B3n%20o%20Suspensi%C3%B3n%20para%20mi%20moto."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3 px-4 rounded-xl bg-carbon-950 hover:bg-racing-red border border-white/15 hover:border-racing-red font-rajdhani font-bold text-sm uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                        <span>Consultar Preparación</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN MECÁNICA EN VIVO: PISTÓN 4 TIEMPOS ANIMADO + EQUIPAMIENTO
+         ========================================================================== -->
+    <section id="tecnologia" class="py-20 bg-carbon-950/90 border-y border-white/10 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Simulación Mecánica de Pistón, Biela, Cigüeñal, Válvula y Chispa -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="w-full max-w-[360px] bg-brushed-metal rounded-2xl p-6 border border-white/15 relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-orbitron text-xs font-bold text-racing-orange tracking-wider">MECÁNICA EN VIVO • 4T</span>
+                            <span id="piston-speed-label" class="font-orbitron text-[11px] px-2 py-0.5 rounded bg-carbon-950 text-diag-cyan border border-diag-cyan/30">RALENTÍ</span>
+                        </div>
+
+                        <!-- SVG Animado por JavaScript -->
+                        <svg id="engine-piston-svg" viewBox="0 0 260 320" class="w-full h-auto mx-auto">
+                            <defs>
+                                <linearGradient id="pistonMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6b7280"/>
+                                    <stop offset="35%" stop-color="#e5e7eb"/>
+                                    <stop offset="70%" stop-color="#9ca3af"/>
+                                    <stop offset="100%" stop-color="#4b5563"/>
+                                </linearGradient>
+                                <linearGradient id="rodMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#374151"/>
+                                    <stop offset="50%" stop-color="#9ca3af"/>
+                                    <stop offset="100%" stop-color="#1f2937"/>
+                                </linearGradient>
+                                <radialGradient id="combustionGlow" cx="50%" cy="30%" r="60%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="30%" stop-color="#ffaa00"/>
+                                    <stop offset="70%" stop-color="#FF3B1D"/>
+                                    <stop offset="100%" stop-color="transparent"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Camisa del Cilindro -->
+                            <rect x="78" y="34" width="104" height="150" rx="4" fill="#090b10" stroke="#374151" stroke-width="3"/>
+                            <!-- Aletas de refrigeración -->
+                            <line x1="62" y1="48" x2="78" y2="48" stroke="#4b5563" stroke-width="3"/>
+                            <line x1="182" y1="48" x2="198" y2="48" stroke="#4b5563" stroke-width="3"/>
+                            <line x1="62" y1="66" x2="78" y2="66" stroke="#4b5563" stroke-width="3"/>
+                            <line x1="182" y1="66" x2="198" y2="66" stroke="#4b5563" stroke-width="3"/>
+                            <line x1="62" y1="84" x2="78" y2="84" stroke="#4b5563" stroke-width="3"/>
+                            <line x1="182" y1="84" x2="198" y2="84" stroke="#4b5563" stroke-width="3"/>
+                            <line x1="62" y1="102" x2="78" y2="102" stroke="#4b5563" stroke-width="3"/>
+                            <line x1="182" y1="102" x2="198" y2="102" stroke="#4b5563" stroke-width="3"/>
+
+                            <!-- Válvulas de Admisión y Escape -->
+                            <g id="intake-valve" transform="translate(0,0)">
+                                <line x1="102" y1="12" x2="102" y2="35" stroke="#9ca3af" stroke-width="2.5"/>
+                                <line x1="94" y1="35" x2="110" y2="35" stroke="#00d2ff" stroke-width="3"/>
+                            </g>
+                            <g id="exhaust-valve" transform="translate(0,0)">
+                                <line x1="158" y1="12" x2="158" y2="35" stroke="#9ca3af" stroke-width="2.5"/>
+                                <line x1="150" y1="35" x2="166" y2="35" stroke="#FF3B1D" stroke-width="3"/>
+                            </g>
+
+                            <!-- Bujía Superior -->
+                            <rect x="122" y="8" width="16" height="18" rx="2" fill="#e5e7eb"/>
+                            <rect x="119" y="24" width="22" height="8" fill="#6b7280"/>
+                            <line x1="130" y1="32" x2="130" y2="38" stroke="#fbbf24" stroke-width="2.5"/>
+
+                            <!-- Destello de Combustión / Chispa de Bujía -->
+                            <ellipse id="combustion-flash" cx="130" cy="52" rx="46" ry="22" fill="url(#combustionGlow)" opacity="0"/>
+
+                            <!-- Cárter / Alojamiento de Cigüeñal -->
+                            <circle cx="130" cy="235" r="64" fill="#080a0f" stroke="#374151" stroke-width="3"/>
+
+                            <!-- Biela -->
+                            <line id="connecting-rod" x1="130" y1="115" x2="130" y2="235" stroke="url(#rodMetal)" stroke-width="12" stroke-linecap="round"/>
+
+                            <!-- Pistón -->
+                            <g id="piston-assembly" transform="translate(0, 75)">
+                                <rect x="83" y="0" width="94" height="52" rx="5" fill="url(#pistonMetal)"/>
+                                <line x1="83" y1="9" x2="177" y2="9" stroke="#111827" stroke-width="2.5"/>
+                                <line x1="83" y1="16" x2="177" y2="16" stroke="#111827" stroke-width="2.5"/>
+                                <line x1="83" y1="23" x2="177" y2="23" stroke="#FF3B1D" stroke-width="2"/>
+                                <circle cx="130" cy="36" r="9" fill="#1f2937" stroke="#d1d5db" stroke-width="2"/>
+                            </g>
+
+                            <!-- Volante / Contrapeso del Cigüeñal -->
+                            <g id="crankshaft-wheel" transform="rotate(0 130 235)">
+                                <circle cx="130" cy="235" r="46" fill="#151922" stroke="#4b5563" stroke-width="2"/>
+                                <path d="M 92 235 A 38 38 0 0 0 168 235 Z" fill="#272e3f"/>
+                                <circle cx="130" cy="235" r="10" fill="#9ca3af"/>
+                                <circle id="crank-pin" cx="130" cy="203" r="7" fill="#FF3B1D" stroke="#ffffff" stroke-width="1.5"/>
+                            </g>
+                        </svg>
+
+                        <!-- Selector de velocidad (1X, 2X, MAX) -->
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                            <button type="button" onclick="setPistonSpeed(0.05, 'RALENTÍ')" class="flex-1 py-2 px-2 rounded-lg bg-carbon-800 hover:bg-carbon-700 text-xs font-orbitron text-gray-300 border border-white/10 cursor-pointer">1X</button>
+                            <button type="button" onclick="setPistonSpeed(0.13, 'CRUCERO')" class="flex-1 py-2 px-2 rounded-lg bg-carbon-800 hover:bg-carbon-700 text-xs font-orbitron text-diag-cyan border border-white/10 cursor-pointer">2X</button>
+                            <button type="button" onclick="setPistonSpeed(0.24, 'RACING')" class="flex-1 py-2 px-2 rounded-lg bg-carbon-800 hover:bg-racing-red text-xs font-orbitron text-white border border-racing-red/40 cursor-pointer">MAX</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Equipamiento Técnico -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="font-orbitron text-xs font-bold tracking-[0.25em] text-diag-cyan uppercase block">
+                        Mecánica en Vivo & Equipamiento
+                    </span>
+                    <h2 class="font-orbitron font-extrabold text-3xl sm:text-4xl text-white uppercase leading-tight">
+                        Precisión Mecánica y <span class="text-racing-red">Tecnología Aplicada</span>
+                    </h2>
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                        En el taller de <strong class="text-white">Alejandro Onufrijczuk</strong> cada trabajo se ejecuta bajo protocolos técnicos estrictos, herramientas calibradas y diagnóstico digital certero. Probá la velocidad del ciclo 4 tiempos en tiempo real o acelerá el tacómetro superior.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                        <div class="p-4 rounded-xl bg-carbon-900 border border-white/10 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-diag-cyan/15 text-diag-cyan flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-orbitron font-bold text-sm text-white uppercase">Escáner Computarizado</h4>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Lectura exacta de sensores, cuerpos de mariposa, ABS e inyección electrónica.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-carbon-900 border border-white/10 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-orbitron font-bold text-sm text-white uppercase">Batea de Ultrasonido</h4>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Limpieza profunda de inyectores y conductos internos de carburadores.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-carbon-900 border border-white/10 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-racing-red/15 text-racing-red flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-orbitron font-bold text-sm text-white uppercase">Torquímetros Calibrados</h4>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Ajuste respetando los pares de apriete exactos de manual de fábrica.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-carbon-900 border border-white/10 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-orbitron font-bold text-sm text-white uppercase">Atención Directa</h4>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Asesoramiento transparente por Alejandro Onufrijczuk en cada etapa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         GALERÍA DE TRABAJOS EN TALLER (IMÁGENES GENÉRICAS LISTAS PARA REEMPLAZAR)
+         ========================================================================== -->
+    <section id="trabajos" class="py-20 lg:py-28 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-orbitron text-xs font-bold tracking-[0.25em] text-racing-red uppercase block mb-2">
+                        Box & Proyectos
+                    </span>
+                    <h2 class="font-orbitron font-extrabold text-3xl sm:text-4xl text-white uppercase">
+                        Trabajos en <span class="text-racing-red">Taller</span>
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md">
+                    Mantenimiento de alta gama, puesta a punto de motores multiválvulas, electrónica e iluminación LED.
+                </p>
+            </div>
+
+            <!-- Grid de Fotos de Motos y Taller -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Foto 1: Alta Cilindrada -->
+                <div class="group relative rounded-2xl overflow-hidden bg-carbon-800 border border-white/10 aspect-[4/5]">
+                    <!-- REEMPLAZAR IMAGEN AQUI -->
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x750/121418/FF3B1D?text=Alta+Cilindrada'"
+                         alt="Mantenimiento Moto Alta Cilindrada" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5">
+                        <span class="text-[11px] font-orbitron font-bold text-racing-red uppercase tracking-wider">Alta Cilindrada</span>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Service & Puesta a Punto</h3>
+                    </div>
+                </div>
+
+                <!-- Foto 2: Motor y Válvulas -->
+                <div class="group relative rounded-2xl overflow-hidden bg-carbon-800 border border-white/10 aspect-[4/5]">
+                    <!-- REEMPLAZAR IMAGEN AQUI -->
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x750/121418/ff6b00?text=Motor+y+Valvulas'"
+                         alt="Mecánica de Motor de Moto" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5">
+                        <span class="text-[11px] font-orbitron font-bold text-racing-orange uppercase tracking-wider">Motor & Válvulas</span>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Reconstrucción de Tapas</h3>
+                    </div>
+                </div>
+
+                <!-- Foto 3: Diagnóstico e Inyección -->
+                <div class="group relative rounded-2xl overflow-hidden bg-carbon-800 border border-white/10 aspect-[4/5]">
+                    <!-- REEMPLAZAR IMAGEN AQUI -->
+                    <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x750/121418/00d2ff?text=Inyeccion+y+Escaner'"
+                         alt="Diagnóstico Electrónico Moto" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5">
+                        <span class="text-[11px] font-orbitron font-bold text-diag-cyan uppercase tracking-wider">Electrónica & EFI</span>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Inyección y Escáner Digital</h3>
+                    </div>
+                </div>
+
+                <!-- Foto 4: Mecánica General -->
+                <div class="group relative rounded-2xl overflow-hidden bg-carbon-800 border border-white/10 aspect-[4/5]">
+                    <!-- REEMPLAZAR IMAGEN AQUI -->
+                    <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x750/121418/e5e7eb?text=Mecanica+Integral'"
+                         alt="Taller Mecánico de Motos" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5">
+                        <span class="text-[11px] font-orbitron font-bold text-gray-300 uppercase tracking-wider">Baja y Media Cilindrada</span>
+                        <h3 class="font-rajdhani font-bold text-lg text-white">Mecánica General Integral</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN RESERVA DE TURNOS DIRECTO A WHATSAPP + UBICACIÓN
+         ========================================================================== -->
+    <section id="turnos" class="py-20 bg-carbon-950/90 border-t border-white/10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Columna Izquierda: Información del Taller y Mapa -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="font-orbitron text-xs font-bold tracking-[0.25em] text-racing-red uppercase block">
+                        Contacto & Ubicación
+                    </span>
+                    <h2 class="font-orbitron font-extrabold text-3xl sm:text-4xl text-white uppercase">
+                        Reservá tu turno en el <span class="text-racing-red">Taller</span>
+                    </h2>
+                    <p class="text-gray-400 text-base">
+                        Coordiná tu turno por WhatsApp para una atención rápida y personalizada en Posadas, Misiones.
+                    </p>
+
+                    <!-- Tarjetas de Datos de Contacto -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-brushed-metal flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-racing-red/15 border border-racing-red/40 flex items-center justify-center text-racing-red text-xl shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="font-orbitron text-xs text-gray-400 uppercase">Dirección del Taller</div>
+                                <div class="font-rajdhani font-bold text-lg text-white">Av. Cabo de Hornos 3222, Posadas, Misiones</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-brushed-metal flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="font-orbitron text-xs text-gray-400 uppercase">WhatsApp Directo</div>
+                                <a href="https://wa.me/5493765217544" target="_blank" class="font-orbitron font-bold text-lg text-white hover:text-emerald-400 transition-colors">
+                                    +54 9 3765 217544
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-brushed-metal flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-diag-cyan/15 border border-diag-cyan/40 flex items-center justify-center text-diag-cyan text-xl shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="font-orbitron text-xs text-gray-400 uppercase">Horarios de Atención</div>
+                                <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Lunes a Viernes: 08:00 a 12:30 y 15:30 a 19:30 hs • Sábados: 08:30 a 12:30 hs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa de Ubicación -->
+                    <div class="rounded-2xl overflow-hidden border border-white/15 h-60 bg-carbon-950 shadow-lg">
+                        <iframe 
+                            title="Ubicación Taller Alejandro Onufrijczuk"
+                            src="https://maps.google.com/maps?q=Av.%20Cabo%20de%20Hornos%203222,%20Posadas,%20Misiones,%20Argentina&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0 filter invert-[90%] hue-rotate-180 contrast-110"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario de Solicitud de Turno Rápido a WhatsApp -->
+                <div class="lg:col-span-6">
+                    <div class="bg-brushed-metal rounded-2xl p-6 sm:p-8 border border-white/15 shadow-2xl">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+                            <i class="fa-solid fa-clipboard-check text-racing-red text-2xl"></i>
+                            <div>
+                                <h3 class="font-orbitron font-bold text-xl text-white uppercase">Reserva de Turnos</h3>
+                                <p class="text-xs text-gray-400">Completá los datos de tu moto y enviá el mensaje directo al WhatsApp de Alejandro</p>
+                            </div>
+                        </div>
+
+                        <form id="whatsapp-booking-form" class="space-y-4">
+                            <div>
+                                <label for="client-name" class="block font-rajdhani font-bold text-sm uppercase tracking-wider text-gray-300 mb-1.5">
+                                    Tu Nombre
+                                </label>
+                                <input type="text" id="client-name" required placeholder="Ej: Martín González"
+                                    class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/15 text-white placeholder-gray-600 focus:outline-none focus:border-racing-red transition-colors">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="bike-model" class="block font-rajdhani font-bold text-sm uppercase tracking-wider text-gray-300 mb-1.5">
+                                        Modelo de Moto
+                                    </label>
+                                    <input type="text" id="bike-model" required placeholder="Ej: Yamaha MT-03 / Honda Tornado"
+                                        class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/15 text-white placeholder-gray-600 focus:outline-none focus:border-racing-red transition-colors">
+                                </div>
+                                <div>
+                                    <label for="bike-cc" class="block font-rajdhani font-bold text-sm uppercase tracking-wider text-gray-300 mb-1.5">
+                                        Cilindrada
+                                    </label>
+                                    <select id="bike-cc"
+                                        class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/15 text-white focus:outline-none focus:border-racing-red transition-colors">
+                                        <option value="Baja Cilindrada (110cc - 250cc)">Baja Cilindrada (110cc - 250cc)</option>
+                                        <option value="Media Cilindrada (300cc - 500cc)">Media Cilindrada (300cc - 500cc)</option>
+                                        <option value="Alta Cilindrada (600cc - 1000cc+)">Alta Cilindrada (600cc - 1000cc+)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="service-type" class="block font-rajdhani font-bold text-sm uppercase tracking-wider text-gray-300 mb-1.5">
+                                    Servicio Requerido
+                                </label>
+                                <select id="service-type"
+                                    class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/15 text-white focus:outline-none focus:border-racing-red transition-colors">
+                                    <option value="Baja Cilindrada / Service Integral">Baja Cilindrada / Service Integral</option>
+                                    <option value="Alta Cilindrada / Mantenimiento Programado">Alta Cilindrada / Mantenimiento Programado</option>
+                                    <option value="Diagnóstico Electrónico & Inyección">Diagnóstico Electrónico & Inyección</option>
+                                    <option value="Preparación y Suspensión">Preparación y Suspensión</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="problem-desc" class="block font-rajdhani font-bold text-sm uppercase tracking-wider text-gray-300 mb-1.5">
+                                    Detalle o Falla que presenta la moto
+                                </label>
+                                <textarea id="problem-desc" rows="3" placeholder="Contanos brevemente qué trabajo necesitás o qué síntomas tiene la moto..."
+                                    class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/15 text-white placeholder-gray-600 focus:outline-none focus:border-racing-red transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full btn-ignition py-4 px-6 rounded-xl font-orbitron font-bold text-sm sm:text-base tracking-wider uppercase text-white flex items-center justify-center gap-3 cursor-pointer mt-2">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Enviar Consulta por WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER COMPLETO
+         ========================================================================== -->
+    <footer class="bg-carbon-950 border-t border-white/10 py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="font-orbitron font-black text-lg text-white tracking-wider">
+                        ALEJANDRO <span class="text-racing-red">ONUFRUIJCZUK</span>
+                    </div>
+                    <p class="font-rajdhani font-semibold text-sm text-gray-400 uppercase tracking-widest mt-1">
+                        Taller Especializado de Motos • Bajas y Altas Cilindradas
+                    </p>
+                </div>
+
+                <div class="text-center md:text-right text-sm text-gray-400 space-y-1">
+                    <p><i class="fa-solid fa-location-dot text-racing-red mr-1.5"></i> Av. Cabo de Hornos 3222, Posadas, Misiones, Argentina</p>
+                    <p><i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i> WhatsApp: <strong class="text-gray-200">+54 9 3765 217544</strong></p>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-3">
+                <p>© <span id="current-year"></span> Alejandro Onufrijczuk — Todos los derechos reservados.</p>
+                <p class="font-orbitron text-[11px] tracking-widest text-gray-600">PRECISION PERFORMANCE WORKSHOP</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         BOTÓN FLOTANTE DE WHATSAPP
+         ========================================================================== -->
+    <a href="https://wa.me/5493765217544?text=Hola%20Alejandro!%20Te%20escribo%20desde%20tu%20p%C3%A1gina%20web%20para%20hacerte%20una%20consulta%20sobre%20mi%20moto." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.55)] hover:scale-110 transition-all">
+        <i class="fa-brands fa-whatsapp text-3xl sm:text-4xl"></i>
+    </a>
+
+    <!-- ==========================================================================
+         JAVASCRIPT DE ANIMACIONES MECÁNICAS, TACÓMETRO Y FORMULARIO WHATSAPP
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Año actual en el Footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Menú Móvil Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 3. Botón Compartir Enlace (navigator.share con fallback a portapapeles)
+            const shareBtn = document.getElementById('share-site-btn');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', async () => {
+                    const shareData = {
+                        title: 'ALEJANDRO ONUFRUIJCZUK | Taller Especializado de Motos',
+                        text: 'Mecánica de motos de bajas y altas cilindradas, diagnóstico digital e inyección electrónica en Posadas.',
+                        url: window.location.href
+                    };
+                    if (navigator.share) {
+                        try {
+                            await navigator.share(shareData);
+                        } catch (err) {}
+                    } else {
+                        const tempInput = document.createElement('input');
+                        tempInput.value = window.location.href;
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempInput);
+                        const originalHTML = shareBtn.innerHTML;
+                        shareBtn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i><span class="hidden md:inline text-emerald-400">¡Link Copiado!</span>';
+                        setTimeout(() => { shareBtn.innerHTML = originalHTML; }, 2200);
+                    }
+                });
+            }
+
+            // 4. Construcción de Marcas del Tacómetro SVG (0 a 14 x1000 RPM)
+            const ticksGroup = document.getElementById('tach-ticks');
+            const startAngle = -130;
+            const endAngle = 130;
+            const maxRpm = 14;
+
+            for (let i = 0; i <= maxRpm * 2; i++) {
+                const isMajor = i % 2 === 0;
+                const rpmNum = i / 2;
+                const ratio = i / (maxRpm * 2);
+                const angleDeg = startAngle + ratio * (endAngle - startAngle);
+                const angleRad = (angleDeg - 90) * (Math.PI / 180);
+
+                const outerR = 123;
+                const innerR = isMajor ? 108 : 115;
+
+                const x1 = 150 + outerR * Math.cos(angleRad);
+                const y1 = 150 + outerR * Math.sin(angleRad);
+                const x2 = 150 + innerR * Math.cos(angleRad);
+                const y2 = 150 + innerR * Math.sin(angleRad);
+
+                const isRedZone = rpmNum >= 10.5;
+                const tick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                tick.setAttribute('x1', x1);
+                tick.setAttribute('y1', y1);
+                tick.setAttribute('x2', x2);
+                tick.setAttribute('y2', y2);
+                tick.setAttribute('stroke', isRedZone ? '#FF3B1D' : (isMajor ? '#e5e7eb' : '#6b7280'));
+                tick.setAttribute('stroke-width', isMajor ? '2.5' : '1.5');
+                ticksGroup.appendChild(tick);
+
+                if (isMajor && rpmNum % 2 === 0) {
+                    const textR = 92;
+                    const tx = 150 + textR * Math.cos(angleRad);
+                    const ty = 150 + textR * Math.sin(angleRad) + 4;
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', tx);
+                    label.setAttribute('y', ty);
+                    label.setAttribute('text-anchor', 'middle');
+                    label.setAttribute('fill', isRedZone ? '#FF3B1D' : '#d1d5db');
+                    label.setAttribute('font-family', 'Orbitron');
+                    label.setAttribute('font-weight', '700');
+                    label.setAttribute('font-size', '12');
+                    label.textContent = rpmNum;
+                    ticksGroup.appendChild(label);
+                }
+            }
+
+            // 5. Lógica Interactiva del Tacómetro (Acelerador + Scroll + Corte de Encendido)
+            let currentRpm = 1250;
+            let isThrottlePressed = false;
+            let scrollBoostRpm = 0;
+
+            const needle = document.getElementById('tach-needle');
+            const digitalText = document.getElementById('digital-rpm-text');
+            const navRpmReadout = document.getElementById('nav-rpm-readout');
+            const scrollRpmBar = document.getElementById('scroll-rpm-bar');
+            const throttleBtn = document.getElementById('throttle-btn');
+            const housing = document.getElementById('tachometer-housing');
+            const shiftLight = document.getElementById('shift-light');
+
+            const startRevving = (e) => {
+                if (e.type === 'touchstart') e.preventDefault();
+                isThrottlePressed = true;
+            };
+            const stopRevving = () => {
+                isThrottlePressed = false;
+            };
+
+            throttleBtn.addEventListener('mousedown', startRevving);
+            window.addEventListener('mouseup', stopRevving);
+            throttleBtn.addEventListener('touchstart', startRevving, { passive: false });
+            window.addEventListener('touchend', stopRevving);
+
+            function updateTachometerLoop() {
+                const idleBase = 1250 + scrollBoostRpm;
+
+                if (isThrottlePressed) {
+                    if (currentRpm < 13800) {
+                        currentRpm += (14200 - currentRpm) * 0.085;
+                    } else {
+                        currentRpm = 13650 + Math.random() * 350;
+                    }
+                } else {
+                    currentRpm += (idleBase - currentRpm) * 0.07;
+                    currentRpm += (Math.random() - 0.5) * 28;
+                }
+
+                const clampedRpm = Math.max(1000, Math.min(14000, currentRpm));
+                const ratio = clampedRpm / 14000;
+                const angle = -130 + ratio * 260;
+
+                needle.setAttribute('transform', `rotate(${angle.toFixed(1)} 150 150)`);
+                const formattedRpm = Math.round(clampedRpm).toLocaleString('es-AR');
+                digitalText.textContent = formattedRpm;
+                navRpmReadout.textContent = formattedRpm;
+
+                if (clampedRpm > 10800) {
+                    digitalText.setAttribute('fill', '#FF3B1D');
+                    shiftLight.classList.add('limiter-active');
+                    housing.classList.add('revving-hard');
+                } else {
+                    digitalText.setAttribute('fill', '#00d2ff');
+                    shiftLight.classList.remove('limiter-active');
+                    housing.classList.remove('revving-hard');
+                }
+
+                requestAnimationFrame(updateTachometerLoop);
+            }
+            requestAnimationFrame(updateTachometerLoop);
+
+            // 6. Sincronización de Scroll con Piñón, Corona y Barra RPM
+            const gear1 = document.getElementById('gear-bg-1');
+            const gear2 = document.getElementById('gear-bg-2');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollFraction = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+                scrollRpmBar.style.width = `${scrollFraction * 100}%`;
+
+                const deg1 = scrollTop * 0.14;
+                const deg2 = -scrollTop * 0.22;
+                gear1.style.transform = `rotate(${deg1}deg)`;
+                gear2.style.transform = `rotate(${deg2}deg)`;
+
+                scrollBoostRpm = scrollFraction * 6500;
+            }, { passive: true });
+
+            // 7. Cinemática Real del Pistón, Biela, Cigüeñal y Válvulas (4 Tiempos)
+            let crankAngle = 0;
+            let crankAngularSpeed = 0.05;
+
+            window.setPistonSpeed = (speed, label) => {
+                crankAngularSpeed = speed;
+                document.getElementById('piston-speed-label').textContent = label;
+            };
+
+            const pistonAssembly = document.getElementById('piston-assembly');
+            const connectingRod = document.getElementById('connecting-rod');
+            const crankshaftWheel = document.getElementById('crankshaft-wheel');
+            const combustionFlash = document.getElementById('combustion-flash');
+            const intakeValve = document.getElementById('intake-valve');
+            const exhaustValve = document.getElementById('exhaust-valve');
+
+            const crankCenterX = 130;
+            const crankCenterY = 235;
+            const crankRadius = 32;
+            const rodLength = 115;
+
+            function animateEnginePiston() {
+                const effectiveSpeed = isThrottlePressed ? 0.28 : crankAngularSpeed;
+                crankAngle += effectiveSpeed;
+
+                const pinX = crankCenterX + crankRadius * Math.sin(crankAngle);
+                const pinY = crankCenterY - crankRadius * Math.cos(crankAngle);
+
+                const dx = pinX - crankCenterX;
+                const dy = Math.sqrt(Math.max(0, rodLength * rodLength - dx * dx));
+                const wristPinY = pinY - dy;
+
+                const pistonTopY = wristPinY - 36;
+                pistonAssembly.setAttribute('transform', `translate(0, ${pistonTopY.toFixed(2)})`);
+
+                connectingRod.setAttribute('x1', crankCenterX);
+                connectingRod.setAttribute('y1', wristPinY.toFixed(2));
+                connectingRod.setAttribute('x2', pinX.toFixed(2));
+                connectingRod.setAttribute('y2', pinY.toFixed(2));
+
+                const deg = (crankAngle * 180) / Math.PI;
+                crankshaftWheel.setAttribute('transform', `rotate(${deg.toFixed(1)} ${crankCenterX} ${crankCenterY})`);
+
+                // Ciclo 4 tiempos (720 grados = 4*PI radianes)
+                const cyclePhase = crankAngle % (Math.PI * 4);
+                
+                // Combustión (0 a 0.45 rad)
+                if (cyclePhase < 0.45) {
+                    const flashOpacity = Math.sin((cyclePhase / 0.45) * Math.PI);
+                    combustionFlash.setAttribute('opacity', flashOpacity.toFixed(2));
+                } else {
+                    combustionFlash.setAttribute('opacity', '0');
+                }
+
+                // Apertura válvula de escape (PI a 2*PI)
+                if (cyclePhase > Math.PI && cyclePhase < Math.PI * 2) {
+                    const lift = Math.sin(cyclePhase - Math.PI) * 5;
+                    exhaustValve.setAttribute('transform', `translate(0, ${lift.toFixed(1)})`);
+                } else {
+                    exhaustValve.setAttribute('transform', 'translate(0, 0)');
+                }
+
+                // Apertura válvula de admisión (2*PI a 3*PI)
+                if (cyclePhase > Math.PI * 2 && cyclePhase < Math.PI * 3) {
+                    const lift = Math.sin(cyclePhase - Math.PI * 2) * 5;
+                    intakeValve.setAttribute('transform', `translate(0, ${lift.toFixed(1)})`);
+                } else {
+                    intakeValve.setAttribute('transform', 'translate(0, 0)');
+                }
+
+                requestAnimationFrame(animateEnginePiston);
+            }
+            requestAnimationFrame(animateEnginePiston);
+
+            // 8. Formulario de Turno Rápido -> Redirección a WhatsApp
+            const bookingForm = document.getElementById('whatsapp-booking-form');
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('client-name').value.trim();
+                const model = document.getElementById('bike-model').value.trim();
+                const cc = document.getElementById('bike-cc').value;
+                const service = document.getElementById('service-type').value;
+                const details = document.getElementById('problem-desc').value.trim();
+
+                const message = [
+                    `Hola *Alejandro*! Te escribo desde la web del taller para reservar un turno / presupuesto:`,
+                    ``,
+                    `• *Cliente:* ${name}`,
+                    `• *Moto:* ${model}`,
+                    `• *Cilindrada:* ${cc}`,
+                    `• *Servicio:* ${service}`,
+                    details ? `• *Detalle:* ${details}` : ``
+                ].filter(Boolean).join('\n');
+
+                const whatsappUrl = `https://wa.me/5493765217544?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            });
+        });
+    </script>
+</body>
+</html>
